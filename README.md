@@ -8,7 +8,11 @@ Elancer is a portfolio project. Payments and refunds use test mode, with no real
 
 On the sign-in page, choose **Explore as a client**, **Explore as a freelancer** or **Explore as an administrator** to try Elancer without creating an account. The client and freelancer share a sample marketplace and use an offline payment simulator. The administrator preview shows read-only sample screens. All six Settings tabs are available to explore, and appearance changes stay in your browser. **Log in to your account** ends the demo and opens personal sign-in. [Try a demo](https://elancer.onrender.com/login)
 
-![The home page](.github/screenshots/home.png)
+![Elancer’s English homepage in dark mode](.github/screenshots/home.png)
+
+The freelancer demo opens an overview of proposals, invitations, contracts, unread messages and profile readiness.
+
+![The freelancer demo overview in light mode, with sample data](.github/screenshots/freelancer-demo-overview.png)
 
 ## Walkthrough
 
@@ -40,9 +44,11 @@ One project, from the brief to the review. Demo projects and accounts use sample
 
 A funded contract can also be cancelled by agreement. It ends once the provider confirms the refund.
 
-The whole site works in Arabic, right to left:
+Arabic uses a right-to-left layout across the public site and member workspaces.
 
 ![The home page in Arabic](.github/screenshots/home-arabic.png)
+
+![The Arabic freelancer directory with right-to-left search controls and demo profile cards](.github/screenshots/freelancer-directory-ar.png)
 
 ## Features in this repository
 
