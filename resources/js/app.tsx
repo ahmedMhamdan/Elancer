@@ -6,6 +6,7 @@ import { initializeTheme } from '@/hooks/use-appearance';
 import AppLayout from '@/layouts/app-layout';
 import AuthLayout from '@/layouts/auth-layout';
 import SettingsLayout from '@/layouts/settings/layout';
+import { initializePageLoading } from '@/page-loading';
 
 const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
 
@@ -52,9 +53,7 @@ void createInertiaApp({
             </TooltipProvider>
         );
     },
-    progress: {
-        color: '#4B5563',
-    },
+    progress: { color: '#315c3d', delay: 1000 },
 });
 
 // Keep document language/direction synchronized after Inertia visits as well as reloads.
@@ -76,3 +75,4 @@ router.on('clientVisit', (event) =>
 
 // This will set light / dark mode on load...
 initializeTheme();
+initializePageLoading();
