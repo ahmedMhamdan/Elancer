@@ -1,0 +1,97 @@
+#page-skeleton {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    overflow: hidden;
+    background: var(--el-page);
+}
+
+#app:empty ~ #page-skeleton,
+#page-skeleton[data-loading] {
+    display: block;
+    animation: el-loading-delay 160ms step-end backwards;
+}
+
+@keyframes el-loading-delay {
+    from {
+        visibility: hidden;
+    }
+}
+
+.el-loading-content {
+    max-width: 64rem;
+    margin-inline: auto;
+    padding: clamp(1rem, 4vw, 3rem);
+}
+
+.el-loading-card {
+    margin-block-start: 1rem;
+    padding: 1.25rem;
+    border: 1px solid var(--el-border);
+    border-radius: 1rem;
+    background: var(--el-surface);
+}
+
+.el-loading-bar {
+    position: relative;
+    overflow: hidden;
+    height: 0.8rem;
+    border-radius: 0.3rem;
+    background: var(--el-border);
+}
+
+.el-loading-bar::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        100deg,
+        transparent,
+        var(--el-surface-soft),
+        transparent
+    );
+    animation: el-loading-sweep 1.8s ease-in-out infinite;
+}
+
+[dir='rtl'] .el-loading-bar::after {
+    animation-direction: reverse;
+}
+
+@keyframes el-loading-sweep {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(100%);
+    }
+}
+
+.el-loading-heading {
+    width: 36%;
+    height: 1.6rem;
+}
+.el-loading-label {
+    width: min(24%, 8rem);
+}
+.el-loading-title {
+    width: 65%;
+    height: 1.2rem;
+    margin-block: 0.85rem;
+}
+.el-loading-detail {
+    width: 44%;
+}
+.el-loading-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-block-start: 1.2rem;
+    padding-block-start: 1rem;
+    border-block-start: 1px solid var(--el-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .el-loading-bar::after {
+        display: none;
+    }
+}
