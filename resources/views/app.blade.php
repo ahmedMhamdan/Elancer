@@ -45,20 +45,8 @@
     <body class="font-sans antialiased">
         <x-inertia::app />
         <section id="page-skeleton" role="status" aria-label="{{ app()->getLocale() === 'ar' ? 'جارٍ تحميل الصفحة' : 'Loading page' }}">
-            <div class="el-loading-content" aria-hidden="true">
-                <div class="el-loading-bar el-loading-heading"></div>
-                @for ($row = 0; $row < 2; $row++)
-                    <div class="el-loading-card">
-                        <div class="el-loading-bar el-loading-label"></div>
-                        <div class="el-loading-bar el-loading-title"></div>
-                        <div class="el-loading-bar el-loading-detail"></div>
-                        <div class="el-loading-actions">
-                            <div class="el-loading-bar el-loading-label"></div>
-                            <div class="el-loading-bar el-loading-label"></div>
-                        </div>
-                    </div>
-                @endfor
-            </div>
+            <div aria-hidden="true" data-page-name="{{ $page['component'] }}"></div>
         </section>
+        @include('page-skeleton')
     </body>
 </html>
